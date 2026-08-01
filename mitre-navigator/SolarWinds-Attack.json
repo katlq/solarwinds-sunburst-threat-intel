@@ -1,0 +1,385 @@
+{
+	"name": "SolarWinds SUNBURST Attack",
+	"versions": {
+		"attack": "19",
+		"navigator": "5.3.2",
+		"layer": "4.5"
+	},
+	"domain": "enterprise-attack",
+	"description": "MITRE ATT&CK mapping for the SolarWinds Orion / SUNBURST supply chain attack (APT29 / Cozy Bear / Nobelium). Scores reflect confidence and severity of each technique's role in the campaign.",
+	"filters": {
+		"platforms": [
+			"Windows",
+			"IaaS",
+			"Linux",
+			"macOS",
+			"SaaS",
+			"ESXi",
+			"Network Devices",
+			"PRE",
+			"Containers",
+			"Office Suite",
+			"Identity Provider"
+		]
+	},
+	"sorting": 0,
+	"layout": {
+		"layout": "side",
+		"aggregateFunction": "average",
+		"showID": true,
+		"showName": true,
+		"showAggregateScores": false,
+		"countUnscored": false,
+		"expandedSubtechniques": "none"
+	},
+	"hideDisabled": false,
+	"techniques": [
+		{
+			"techniqueID": "T1195.002",
+			"tactic": "initial-access",
+			"score": 100,
+			"color": "",
+			"comment": "Attackers compromised the SolarWinds Orion build environment and inserted the SUNBURST backdoor into SolarWinds.Orion.Core.BusinessLayer.dll, digitally signed and distributed to ~18,000 customers via a legitimate update.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1059.001",
+			"tactic": "execution",
+			"score": 75,
+			"color": "",
+			"comment": "PowerShell used for follow-on commands; hard to detect since SolarWinds processes acted as parent process.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1059.003",
+			"tactic": "execution",
+			"score": 70,
+			"color": "",
+			"comment": "Windows Command Shell used for follow-on commands via cmd.exe spawned from SolarWinds processes.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1543.003",
+			"tactic": "persistence",
+			"score": 100,
+			"color": "",
+			"comment": "TEARDROP's loader registered as a Windows service and executed its payload in memory.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1543.003",
+			"tactic": "privilege-escalation",
+			"score": 100,
+			"color": "",
+			"comment": "Same technique also enables privilege escalation via service context.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1574.002",
+			"tactic": "persistence",
+			"score": 100,
+			"color": "",
+			"comment": "SUNBURST DLL side-loaded by the legitimate, signed SolarWinds.BusinessLayerHost.exe process.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1574.002",
+			"tactic": "privilege-escalation",
+			"score": 100,
+			"color": "",
+			"comment": "DLL side-loading also used to execute code in the context of the trusted, signed process.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1574.002",
+			"tactic": "defense-evasion",
+			"score": 100,
+			"color": "",
+			"comment": "DLL side-loading disguised malicious code as a trusted, legitimately-signed process.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1562.001",
+			"tactic": "defense-evasion",
+			"score": 90,
+			"color": "",
+			"comment": "Disabled targeted antivirus/EDR drivers and services (checked against ~137 known process hashes, blocked ~17 security drivers).",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1036.005",
+			"tactic": "defense-evasion",
+			"score": 100,
+			"color": "",
+			"comment": "Malicious code embedded in a legitimately digitally-signed SolarWinds file.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1070.004",
+			"tactic": "defense-evasion",
+			"score": 80,
+			"color": "",
+			"comment": "SUNSPOT created and later deleted a temporary build-injection artifact (InventoryManager.bk) after successfully embedding SUNBURST.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1497.003",
+			"tactic": "defense-evasion",
+			"score": 65,
+			"color": "",
+			"comment": "RAINDROP performed a delay/computation task before activating to defeat sandbox timeouts.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1497.003",
+			"tactic": "discovery",
+			"score": 65,
+			"color": "",
+			"comment": "Time-based evasion technique also tagged under Discovery per campaign mapping.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1027",
+			"tactic": "defense-evasion",
+			"score": 85,
+			"color": "",
+			"comment": "Strings hashed via FNV-1a + XOR, plus Base64 encoding, to defeat static/YARA-based detection.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1033",
+			"tactic": "discovery",
+			"score": 50,
+			"color": "",
+			"comment": "System owner/user discovery performed as part of initial reconnaissance.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1007",
+			"tactic": "discovery",
+			"score": 50,
+			"color": "",
+			"comment": "System service discovery performed as part of initial reconnaissance.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1082",
+			"tactic": "discovery",
+			"score": 60,
+			"color": "",
+			"comment": "System information discovery: hostname, OS, domain membership.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1016",
+			"tactic": "discovery",
+			"score": 50,
+			"color": "",
+			"comment": "Network configuration discovery: IP, MAC address, DHCP settings.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1057",
+			"tactic": "discovery",
+			"score": 60,
+			"color": "",
+			"comment": "Enumeration of running processes and installed services.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1114",
+			"tactic": "collection",
+			"score": 0,
+			"color": "",
+			"comment": "Parent technique for email collection via Microsoft Graph API using forged SAML/OAuth tokens (Golden SAML).",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": true
+		},
+		{
+			"techniqueID": "T1005",
+			"tactic": "collection",
+			"score": 90,
+			"color": "",
+			"comment": "Bulk collection of local system data and documents via administrative tools.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1074.001",
+			"tactic": "collection",
+			"score": 60,
+			"color": "",
+			"comment": "Local data staging in preparation for exfiltration.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1039",
+			"tactic": "collection",
+			"score": 90,
+			"color": "",
+			"comment": "Collection of data from network shared drives.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1071.001",
+			"tactic": "command-and-control",
+			"score": 80,
+			"color": "",
+			"comment": "C2 traffic disguised as the legitimate Orion Improvement Program (OIP) web protocol.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1568.002",
+			"tactic": "command-and-control",
+			"score": 85,
+			"color": "",
+			"comment": "DGA-generated C2 subdomains of avsvmcloud[.]com.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1573.002",
+			"tactic": "command-and-control",
+			"score": 85,
+			"color": "",
+			"comment": "HTTPS to a C2 host resolved via DNS CNAME; commands hidden in GUID strings inside XML responses.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1021.002",
+			"tactic": "lateral-movement",
+			"score": 90,
+			"color": "",
+			"comment": "Lateral movement via SMB/Windows Admin Shares using stolen credentials.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1021.001",
+			"tactic": "lateral-movement",
+			"score": 90,
+			"color": "",
+			"comment": "Lateral movement via Remote Desktop Protocol using stolen credentials.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1567.002",
+			"tactic": "exfiltration",
+			"score": 95,
+			"color": "",
+			"comment": "Data staged and uploaded via OneDrive and Dropbox APIs.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1041",
+			"tactic": "exfiltration",
+			"score": 90,
+			"color": "",
+			"comment": "Data exfiltrated over the same DGA-subdomain HTTPS C2 channel as commands.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		}
+	],
+	"gradient": {
+		"colors": [
+			"#ff6666ff",
+			"#ffe766ff",
+			"#8ec843ff"
+		],
+		"minValue": 0,
+		"maxValue": 100
+	},
+	"legendItems": [],
+	"metadata": [],
+	"links": [],
+	"showTacticRowBackground": false,
+	"tacticRowBackground": "#dddddd",
+	"selectTechniquesAcrossTactics": true,
+	"selectSubtechniquesWithParent": false,
+	"selectVisibleTechniques": false
+}

@@ -1,0 +1,696 @@
+{
+  "type": "bundle",
+  "id": "bundle--9c4e7a1b-2f6d-4a3e-8b5c-1d9e6f2a4c7b",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001",
+      "name": "SOC Threat Intel Team",
+      "identity_class": "organization",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z"
+    },
+    {
+      "type": "threat-actor",
+      "spec_version": "2.1",
+      "id": "threat-actor--9c4e7a1b-0000-4a3e-8b5c-000000000010",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "name": "APT29",
+      "aliases": [
+        "Cozy Bear",
+        "Nobelium",
+        "UNC2452",
+        "The Dukes",
+        "Midnight Blizzard"
+      ],
+      "description": "Russian state-sponsored threat actor attributed to the SolarWinds / SUNBURST supply chain compromise (Solorigate campaign, 2020).",
+      "threat_actor_types": [
+        "nation-state"
+      ],
+      "sophistication": "strategic",
+      "resource_level": "government",
+      "primary_motivation": "organizational-gain",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-08-01T04:00:00.000Z",
+      "name": "SUNBURST",
+      "description": "Trojanized backdoor inserted into SolarWinds Orion Platform DLL (SolarWinds.Orion.Core.BusinessLayer.dll), delivered via signed software updates March-June 2020. Communicates via HTTP to C2 using a DGA and mimics the Orion Improvement Program protocol.",
+      "malware_types": [
+        "backdoor",
+        "remote-access-trojan"
+      ],
+      "is_family": false,
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001",
+      "aliases": [
+        "Solorigate"
+      ]
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000021",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "name": "TEARDROP",
+      "description": "Memory-only dropper deployed as a second-stage payload after SUNBURST activation. Registers as a Windows service, decodes a Cobalt Strike payload embedded in a JPEG-formatted container.",
+      "malware_types": [
+        "dropper"
+      ],
+      "is_family": false,
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--9c4e7a1b-0000-4a3e-8b5c-000000000022",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "name": "Cobalt Strike",
+      "description": "Commercial penetration testing / post-exploitation framework, its Beacon payload was dropped by TEARDROP as the final-stage implant.",
+      "tool_types": [
+        "remote-access"
+      ],
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--9c4e7a1b-0000-4a3e-8b5c-000000000030",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "name": "Compromise Software Supply Chain",
+      "description": "Adversaries manipulate application software prior to receipt by a final consumer for the purpose of data or system compromise, as seen in the SolarWinds Orion update mechanism.",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1195.002"
+        }
+      ],
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--9c4e7a1b-0000-4a3e-8b5c-000000000031",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "name": "Obfuscated Files or Information",
+      "description": "SUNBURST used FNV-1a hashing and blocklist checks, plus encoded C2 subdomains, to evade detection.",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1027"
+        }
+      ],
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "ipv4-addr",
+      "spec_version": "2.1",
+      "id": "ipv4-addr--9c4e7a1b-0000-4a3e-8b5c-000000000050",
+      "value": "13.59.205.66"
+    },
+    {
+      "type": "domain-name",
+      "spec_version": "2.1",
+      "id": "domain-name--9c4e7a1b-0000-4a3e-8b5c-000000000051",
+      "value": "avsvmcloud.com",
+      "resolves_to_refs": [
+        "ipv4-addr--9c4e7a1b-0000-4a3e-8b5c-000000000050"
+      ]
+    },
+    {
+      "type": "infrastructure",
+      "spec_version": "2.1",
+      "id": "infrastructure--9c4e7a1b-0000-4a3e-8b5c-000000000060",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "name": "SUNBURST C2 Infrastructure",
+      "description": "Command-and-control infrastructure used to task and communicate with SUNBURST-infected hosts via a DGA-based domain.",
+      "infrastructure_types": [
+        "command-and-control"
+      ],
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9c4e7a1b-0000-4a3e-8b5c-000000000101",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "name": "SUNBURST DLL Hash",
+      "description": "SHA256 hash of malicious SolarWinds.Orion.Core.BusinessLayer.dll (version 2019.4.5200.9083)",
+      "pattern": "[file:hashes.'SHA-256' = '32519b85c0b422e4656de6e6c41878e95fd95026267daab4215ee59c107d6c77']",
+      "pattern_type": "stix",
+      "valid_from": "2026-07-31T00:00:00.000Z",
+      "labels": [
+        "malicious-activity"
+      ],
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9c4e7a1b-0000-4a3e-8b5c-000000000102",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "name": "SolarWinds C2 Domain",
+      "description": "Command and Control domain used in SolarWinds attack",
+      "pattern": "[domain-name:value = 'avsvmcloud.com']",
+      "pattern_type": "stix",
+      "valid_from": "2026-07-31T00:00:00.000Z",
+      "labels": [
+        "malicious-activity"
+      ],
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9c4e7a1b-0000-4a3e-8b5c-000000000104",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "name": "C2 infrastructure IP 13.59.205.66",
+      "pattern": "[ipv4-addr:value = '13.59.205.66']",
+      "pattern_type": "stix",
+      "valid_from": "2026-07-31T00:00:00.000Z",
+      "labels": [
+        "malicious-activity"
+      ],
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000201",
+      "name": "Government",
+      "identity_class": "class",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000202",
+      "name": "Technology",
+      "identity_class": "class",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000203",
+      "name": "SolarWinds",
+      "identity_class": "organization",
+      "description": "IT management software vendor; its Orion Platform build system was compromised to distribute SUNBURST.",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "location",
+      "spec_version": "2.1",
+      "id": "location--9c4e7a1b-0000-4a3e-8b5c-000000000210",
+      "name": "United States",
+      "country": "US",
+      "region": "northern-america",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000301",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--9c4e7a1b-0000-4a3e-8b5c-000000000101",
+      "target_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000302",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--9c4e7a1b-0000-4a3e-8b5c-000000000102",
+      "target_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000304",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--9c4e7a1b-0000-4a3e-8b5c-000000000104",
+      "target_ref": "infrastructure--9c4e7a1b-0000-4a3e-8b5c-000000000060",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000340",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--9c4e7a1b-0000-4a3e-8b5c-000000000102",
+      "target_ref": "domain-name--9c4e7a1b-0000-4a3e-8b5c-000000000051",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000341",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--9c4e7a1b-0000-4a3e-8b5c-000000000104",
+      "target_ref": "ipv4-addr--9c4e7a1b-0000-4a3e-8b5c-000000000050",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000350",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "consists-of",
+      "source_ref": "infrastructure--9c4e7a1b-0000-4a3e-8b5c-000000000060",
+      "target_ref": "domain-name--9c4e7a1b-0000-4a3e-8b5c-000000000051",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000351",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "consists-of",
+      "source_ref": "infrastructure--9c4e7a1b-0000-4a3e-8b5c-000000000060",
+      "target_ref": "ipv4-addr--9c4e7a1b-0000-4a3e-8b5c-000000000050",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000352",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "communicates-with",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "infrastructure--9c4e7a1b-0000-4a3e-8b5c-000000000060",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000353",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--9c4e7a1b-0000-4a3e-8b5c-000000000010",
+      "target_ref": "infrastructure--9c4e7a1b-0000-4a3e-8b5c-000000000060",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000310",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "authored-by",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "threat-actor--9c4e7a1b-0000-4a3e-8b5c-000000000010",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000311",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "authored-by",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000021",
+      "target_ref": "threat-actor--9c4e7a1b-0000-4a3e-8b5c-000000000010",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000320",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--9c4e7a1b-0000-4a3e-8b5c-000000000010",
+      "target_ref": "attack-pattern--9c4e7a1b-0000-4a3e-8b5c-000000000030",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000321",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "attack-pattern--9c4e7a1b-0000-4a3e-8b5c-000000000031",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000322",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "drops",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000021",
+      "description": "SUNBURST, once it deems the environment safe, deploys TEARDROP as a second-stage payload.",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000323",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "drops",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000021",
+      "target_ref": "tool--9c4e7a1b-0000-4a3e-8b5c-000000000022",
+      "description": "TEARDROP decodes and loads a Cobalt Strike Beacon payload embedded in a JPEG container.",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000330",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "targets",
+      "source_ref": "threat-actor--9c4e7a1b-0000-4a3e-8b5c-000000000010",
+      "target_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000201",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000331",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "targets",
+      "source_ref": "threat-actor--9c4e7a1b-0000-4a3e-8b5c-000000000010",
+      "target_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000202",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000332",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "targets",
+      "source_ref": "threat-actor--9c4e7a1b-0000-4a3e-8b5c-000000000010",
+      "target_ref": "location--9c4e7a1b-0000-4a3e-8b5c-000000000210",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000333",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "targets",
+      "source_ref": "threat-actor--9c4e7a1b-0000-4a3e-8b5c-000000000010",
+      "target_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000203",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000334",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "targets",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000203",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000360",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "communicates-with",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "domain-name--9c4e7a1b-0000-4a3e-8b5c-000000000051",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000361",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "communicates-with",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "ipv4-addr--9c4e7a1b-0000-4a3e-8b5c-000000000050",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000362",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "targets",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "location--9c4e7a1b-0000-4a3e-8b5c-000000000210",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000363",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "targets",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000201",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000364",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "targets",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000202",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000370",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "related-to",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "domain-name--9c4e7a1b-0000-4a3e-8b5c-000000000051",
+      "description": "Duplicate relation using 'related-to' type for widgets expecting this specific STIX relationship_type instead of 'communicates-with'.",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000371",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "related-to",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "ipv4-addr--9c4e7a1b-0000-4a3e-8b5c-000000000050",
+      "description": "Duplicate relation using 'related-to' type for widgets expecting this specific STIX relationship_type instead of 'communicates-with'.",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000372",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "infrastructure--9c4e7a1b-0000-4a3e-8b5c-000000000060",
+      "description": "Duplicate relation using 'uses' type for the infrastructuresUsed widget field.",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000373",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000021",
+      "description": "Duplicate relation using 'uses' type for the malwaresUsed widget field (in addition to 'drops').",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000374",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "target_ref": "tool--9c4e7a1b-0000-4a3e-8b5c-000000000022",
+      "description": "Duplicate relation using 'uses' type for the toolsAndChannelsUsed widget field.",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000375",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--9c4e7a1b-0000-4a3e-8b5c-000000000010",
+      "target_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "description": "APT29 uses SUNBURST - populates the 'usedBy' widget field on the malware card.",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000390",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "related-to",
+      "source_ref": "domain-name--9c4e7a1b-0000-4a3e-8b5c-000000000051",
+      "target_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "description": "4th attempt: reversed direction (domain -> malware) for relatedDomains field, mirroring how usedBy resolves via reversed 'from' edge.",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000391",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "related-to",
+      "source_ref": "ipv4-addr--9c4e7a1b-0000-4a3e-8b5c-000000000050",
+      "target_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "description": "4th attempt: reversed direction (ip -> malware) for relatedIPs field, mirroring how usedBy resolves via reversed 'from' edge.",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000394",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "communicates-with",
+      "source_ref": "domain-name--9c4e7a1b-0000-4a3e-8b5c-000000000051",
+      "target_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "description": "5th attempt: reversed direction with communicates-with (the only two schema-valid types are communicates-with and related-to; all forward combos tried, this covers reversed communicates-with).",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000395",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-07-31T00:00:00.000Z",
+      "relationship_type": "communicates-with",
+      "source_ref": "ipv4-addr--9c4e7a1b-0000-4a3e-8b5c-000000000050",
+      "target_ref": "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+      "description": "5th attempt: reversed direction with communicates-with.",
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--9c4e7a1b-0000-4a3e-8b5c-000000000400",
+      "created": "2026-07-31T00:00:00.000Z",
+      "modified": "2026-08-01T03:00:00.000Z",
+      "name": "SolarWinds Supply Chain Attack (SUNBURST / Solorigate)",
+      "description": "Consolidated threat intelligence report covering the SolarWinds Orion supply chain compromise discovered in December 2020, attributed to APT29/UNC2452, structured around the Diamond Model (Adversary, Capabilities, Infrastructure, Victimology).",
+      "published": "2026-07-31T00:00:00.000Z",
+      "report_types": [
+        "threat-report"
+      ],
+      "object_refs": [
+        "threat-actor--9c4e7a1b-0000-4a3e-8b5c-000000000010",
+        "malware--9c4e7a1b-0000-4a3e-8b5c-000000000020",
+        "malware--9c4e7a1b-0000-4a3e-8b5c-000000000021",
+        "tool--9c4e7a1b-0000-4a3e-8b5c-000000000022",
+        "attack-pattern--9c4e7a1b-0000-4a3e-8b5c-000000000030",
+        "attack-pattern--9c4e7a1b-0000-4a3e-8b5c-000000000031",
+        "indicator--9c4e7a1b-0000-4a3e-8b5c-000000000101",
+        "indicator--9c4e7a1b-0000-4a3e-8b5c-000000000102",
+        "indicator--9c4e7a1b-0000-4a3e-8b5c-000000000104",
+        "ipv4-addr--9c4e7a1b-0000-4a3e-8b5c-000000000050",
+        "domain-name--9c4e7a1b-0000-4a3e-8b5c-000000000051",
+        "infrastructure--9c4e7a1b-0000-4a3e-8b5c-000000000060",
+        "identity--9c4e7a1b-0000-4a3e-8b5c-000000000201",
+        "identity--9c4e7a1b-0000-4a3e-8b5c-000000000202",
+        "identity--9c4e7a1b-0000-4a3e-8b5c-000000000203",
+        "location--9c4e7a1b-0000-4a3e-8b5c-000000000210",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000301",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000302",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000304",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000340",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000341",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000350",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000351",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000352",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000353",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000310",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000311",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000320",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000321",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000322",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000323",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000330",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000331",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000332",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000333",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000334",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000360",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000361",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000362",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000363",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000364",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000370",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000371",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000372",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000373",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000374",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000375",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000390",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000391",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000394",
+        "relationship--9c4e7a1b-0000-4a3e-8b5c-000000000395"
+      ],
+      "created_by_ref": "identity--9c4e7a1b-0000-4a3e-8b5c-000000000001"
+    }
+  ]
+}
