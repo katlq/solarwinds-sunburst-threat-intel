@@ -1,6 +1,6 @@
 # SolarWinds SUNBURST — Threat Intelligence Case Study
 
-![docs/screenshots/screen_diamond_1.png]
+![Diamond Model — SUNBURST](docs/screenshots/screen_diamond_1.png)
 
 A full threat-intelligence workup of the 2020 SolarWinds Orion supply chain attack (SUNBURST / Solorigate), attributed to **APT29 (Cozy Bear / Nobelium / Midnight Blizzard)**. Built as an end-to-end exercise: STIX 2.1 modeling for OpenCTI, a Diamond Model analysis, a full written threat report, and a MITRE ATT&CK Navigator heatmap.
 
@@ -56,7 +56,7 @@ A full analyst-style report covering:
 ### 3. ATT&CK Navigator Layer (`mitre-navigator/SolarWinds-Attack.json`)
 A ready-to-load heatmap layer for [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/), scored 0–100 per technique to visualize severity across the kill chain.
 
-![/docs/screenshots/SolarWinds_SUNBURST_Attack.svg]
+![SolarWinds SUNBURST ATT&CK Heatmap](docs/screenshots/SolarWinds_SUNBURST_Attack.svg)
 
 **Load it:** Navigator → *Open Existing Layer* → *Upload from local* → select `SolarWinds-Attack.json`.
 
